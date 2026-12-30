@@ -116,7 +116,8 @@ Releases are cut by the maintainer with the **Release** workflow (Actions → Re
 workflow, choosing a semver bump) or by pushing a `vX.Y.Z` tag. The workflow only releases a
 commit that passed CI, stamps the version, builds the Ubuntu and Windows archives, unpacks and
 smoke-tests each one, and only then publishes them with checksums and creates the tag. It never
-commits to `main`.
+commits to `main`, so before a release, move the *Unreleased* entries of `CHANGELOG.md` under the
+new version and check the status note in `README.md` and the head of `PROGRESS.md`.
 Its "dry run" option builds and tests the archives without tagging or publishing. The first
 patch dispatch from the committed version 0.1.0 produces 0.1.1; to release 0.1.0 itself, push the
 tag `v0.1.0` on a commit whose CI is green. The logic is in `scripts/release/`.

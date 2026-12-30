@@ -10,7 +10,9 @@ Parameter IDs and keys, the CLAP ID, the VST3 class IDs and the state and preset
 
 ## [Unreleased]
 
-Nothing has been released. This section describes what the repository contains.
+## [0.2.0] - 2026-12-12
+
+First release (tag `v0.2.0`, from commit `650fada`).
 
 ### Added
 

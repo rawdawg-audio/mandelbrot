@@ -1,8 +1,9 @@
 # Mandelbrot — progress and evidence log
 
-Branch: `impl/mandelbrot-v0.1`, pushed with the owner's go-ahead and open as pull request #1 against `main`
-(https://github.com/rawdawg-audio/mandelbrot/pull/1). **Nothing has been merged, tagged or released; `main` is
-untouched; the Release workflow has never run.** Last updated 2026-12-12.
+Released: [v0.2.0](https://github.com/rawdawg-audio/mandelbrot/releases/tag/v0.2.0), published on 2026-12-12 from
+commit `650fada`, the merge of [pull request #1](https://github.com/rawdawg-audio/mandelbrot/pull/1) into `main`. CI
+passed on that commit (run 48914029782) and the Release workflow published the Linux and Windows archives
+(run 48915990495). The slices, results and boundary below are the log of the branch before that merge.
 
 Contract: [Mandelbrot-TDD.md](Mandelbrot-TDD.md) (unchanged). Plan: [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md).
 Decisions: [docs/adr/](docs/adr/). Evidence: [docs/verification/](docs/verification/README.md), per requirement in
@@ -79,9 +80,9 @@ Exit status 0 for every line unless said otherwise. Logs in [docs/verification/l
 | Steinberg `validator` (MB-14) | NOT RUN | Needs the VST3 SDK built from source. |
 | A second host per format; any host on Windows (MB-14) | NOT RUN | None installed. rawDAWg on Windows would use the owner's live settings (its settings folder cannot be redirected). |
 | In rawDAWg: live MIDI, recording, automation clips, bend and sustain from the host, hearing it (MB-14) | NOT RUN | No MIDI device, no sound card; no automation entry for a third-party parameter was found. Steps in `docs/verification/rawdawg.md`. |
-| MSVC build and tests on Windows (MB-09, MB-10, MB-13) | NOT RUN | Exists only as the CI workflow's Windows job. |
-| CI workflow on GitHub (MB-15) | PARTIAL | First run, on pull request #1 (run 48910856665): **Ubuntu job passed** (format, clippy, every test under Xvfb, inventory, release build, package, ABI smoke, checksums, release-script tests, benchmark). **Audit job failed**: `cargo install … cargo-about@0.9.2` installs no binary without the `cli` feature (fixed in `b08c291`; the steps after it pass when run locally as the job runs them). **Windows (MSVC) job** was still running when the fix was pushed, which cancels it; the next run is its first result. |
-| Release workflow dry run on GitHub (MB-15) | NOT RUN | Needs the above, a green CI run on a push to `main`, and the owner dispatching Release with `dry_run: true`. |
+| MSVC build and tests on Windows (MB-09, MB-10, MB-13) | DONE in CI only | The Windows job of CI run 48914029782 passed; not run on a local machine. |
+| CI workflow on GitHub (MB-15) | DONE | Run 48914029782 on `main` at `650fada`: the Ubuntu, Windows (MSVC) and audit jobs passed. The first run, on pull request #1 (48910856665), had failed in the audit job; fixed in `b08c291`. |
+| Release workflow on GitHub (MB-15) | DONE | Run 48915990495 on `main` at `650fada` built both archives and published v0.2.0. |
 | Editor on a Linux GPU driver | NOT RUN | Software rendering was used (WSL's GPU driver crashes in the driver). On a native Linux desktop: `MB_REQUIRE_DISPLAY=1 cargo test --workspace --locked --no-fail-fast`, without `LIBGL_ALWAYS_SOFTWARE`. |
 
 ## Decisions that are the owner's
@@ -92,11 +93,10 @@ Exit status 0 for every line unless said otherwise. Logs in [docs/verification/l
    before it.
 2. **Licence.** `AGPL-3.0-or-later` with the AGPL v3 text in `LICENSE`, as proposed. No publisher identity or code
    signing was invented; packages are unsigned.
-3. **Pushing.** Whether to push `impl/mandelbrot-v0.1`, open a pull request, and run CI.
+3. **Pushing.** Done: the branch was pushed and merged as pull request #1.
 4. **Validators.** Whether clap-validator and pluginval may be downloaded and run (where: this machine or a
    disposable one).
-5. **First release version.** A dispatch of Release with `bump: patch` and no existing tag yields 0.1.1 (the
-   convention taken from Event Horizon). To release exactly 0.1.0, push the tag `v0.1.0` instead.
+5. **First release version.** Done: the first release is v0.2.0.
 6. **AI notice.** The development environment prints a notice asking for an `AI_NOTICE.md` in projects with
    AI-generated code. Neither sibling repository has one; none was added here.
 
@@ -128,8 +128,6 @@ Exit status 0 for every line unless said otherwise. Logs in [docs/verification/l
 
 ## Exact next action
 
-1. Owner: decide items 1 to 4 above.
-2. Read the CI run of the fix on pull request #1: the audit job and the Windows (MSVC) job have no green run yet.
-   After merging and a green run on `main`, dispatch Release with `dry_run: true`.
-3. If validators are authorized: run them and add the logs to `docs/verification/logs/`.
-4. Owner: listen (the manifest's checklist), and run the benchmark and a host on a machine with a sound card.
+1. Owner: decide the open items above.
+2. If validators are authorized: run them and add the logs to `docs/verification/logs/`.
+3. Owner: listen (the manifest's checklist), and run the benchmark and a host on a machine with a sound card.

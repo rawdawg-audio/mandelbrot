@@ -17,8 +17,8 @@ in a host like any instrument and effect; neither needs the other.
 
 The name is a mathematical theme. Mandelbrot does not compute the Mandelbrot set, and the tree is finite.
 
-> Status: version 0.1.0, **not released**. Nobody has listened to it yet: every claim about its sound in this
-> repository is a measurement, not a judgement. What is verified, and what is not yet, is listed in
+> Status: first release, [v0.2.0](https://github.com/rawdawg-audio/mandelbrot/releases/tag/v0.2.0). Nobody has listened to
+> it yet: every claim about its sound in this repository is a measurement, not a judgement. What is verified, and what is not yet, is listed in
 > [PROGRESS.md](PROGRESS.md) and [docs/verification/](docs/verification/README.md).
 
 ![The editor, embedded in rawDAWg's plugin window (CLAP, Linux)](docs/verification/screenshots/rawdawg-clap-2-editor-opened.png)
@@ -45,8 +45,8 @@ formats. See the [user guide](docs/USER_GUIDE.md) for limits.
 
 ## Install
 
-Download the archive for your system from [Releases](https://github.com/rawdawg-audio/mandelbrot/releases) (when
-there is one) and copy the two items inside. No administrator rights are needed.
+Download the archive for your system from [Releases](https://github.com/rawdawg-audio/mandelbrot/releases)
+and copy the two items inside. No administrator rights are needed.
 
 | | CLAP | VST3 |
 |---|---|---|
